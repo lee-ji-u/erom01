@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이미지 변경</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            width: 100vw;
+        }
+        nav{
+            width: 100%;
+            height: 50px;
+            background-color: pink;
+        }
+        section{
+            width: 100%;
+            height: calc(100vh - 50px);
+            background-color: beige;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .inBox{
+            width: 80%;
+            height: 100%;
+            background-color: skyblue;
+            display: flex;
+            /* justify-content: center;
+            align-items: flex-start; */
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .imgBox{
+            width: 500%;
+            height: 90%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s linear;
+        }
+        .imgBox img{
+            width: calc(100%/ 3);
+            height: 100%;
+            object-fit: cover;
+        }
+        
+    </style>
+</head>
+<body>
+    <nav>여기느 네비</nav>
+    <section>
+        <div class="inBox">
+            <div class="imgBox" ontransitionend = "fixloop()">
+                <!--  -->
+                <img src="./img/dog3.jpg" alt="img3">
+
+                <img src="./img/dog1.jpg" alt="img1">
+                <img src="./img/dog2.jpg" alt="img2">
+                <img src="./img/dog3.jpg" alt="img3">
+                <!--  -->
+                <img src="./img/dog1.jpg" alt="img1">
+            </div>
+            <div class="btns">
+                <button onclick="prevImg()">◀</button>
+                <button onclick="nextImg()">▶</button>
+            </div>
+        </div>
+    </section>
+    <script>
+        let imgBox = document.querySelector(".imgBox")
+        let index = 1;
+        let total = document.querySelectorAll(".imgBox img").length;
+        let step = 100 / total
+        function mi(){
+            imgBox.style.transform = `translateX( ${-step*index}%)`
+        }
+        function nextImg(){
+            index++;
+                mi();
+            }
+                function prevImg(){
+            index--;
+                mi();
+            }
+            mi()
+            function fixloop(){
+                if(index === total-1){
+                    imgBox.style.transition = "none"
+                    index = 1;
+                    mi();
+                    imgBox.offsetWidth;
+                    imgBox.style.transition = "0.5s"
+                }else if(index === 0){
+                    imgBox.style.transition = "none"
+                    index = total-2;
+                    mi();
+                    imgBox.offsetWidth;//트렌지션 복구 타이밍 확보
+                    imgBox.style.transition = "0.5s"
+                }
+            }
+    </script>
+
+
+    <!-- 섹션 1  -->
+    <section>
+            <div class="sec1">
+                <div class="imgBox">
+                    <div class="img img1"></div>
+                    <div class="img img2"></div>
+                    <div class="img img3"></div>
+                    <div class="img img4"></div>
+                    <div class="img img5"></div>
+                </div>
+                <div class="num">01</div>
+                <div class="sec1Text">
+                    <div class="miniBox"><h1>이롬</h1></div>
+                    <div class="textBox">
+                        <p class="p">먹거리에서 생활습관까지<br>건강한 개인과 사회에 기여하겠습니다</p>
+                        <p>이롬은 지나칠 수 있는 자연에서 인간에게 유익한 힘을 발견하는 지혜,<br>과학의 힘으로 자연을 담아 건강에 대한 새로운 해답을 제공해 나가겠습니다.</p>
+                        <button class="btn">자세히보기</button>
+                    </div>
+                </div>
+            </div>
+    </section>
+</body>
+</html>

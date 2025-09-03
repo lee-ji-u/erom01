@@ -1,0 +1,563 @@
+*{
+    margin: 0;padding: 0;
+}
+body{
+    width: 100vw;
+    height: 100vh;
+    overflow-x: hidden;
+}
+section{
+    width: 100%;
+    height: 100%;
+}
+
+/* 네비 시작 */
+nav{
+    width: 100%;
+    height: 100px;
+    display: flex;
+    position: relative;
+}
+.logo{
+    width: 20%;
+    height: 100%;
+    background-image: url(./img/logo_g.png);
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.navText{
+    width: 60%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    font-size: 20px;
+}
+.sideBox{
+    width: 20%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+            overflow: hidden;
+}
+
+/* 섹션 1 */
+.sec1 {
+  width: 100%;
+  height: 90vh;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.8) translateZ(-200px); /* 뒤로 멀어짐 + 축소 */
+  transform-origin: center;
+  transition: transform 1s ease-out, opacity 1s ease-out;
+  will-change: transform, opacity;
+}
+
+.sec1.on{
+  opacity: 1;
+  transform: scale(1) translateZ(0); /* 앞으로 나옴 */
+}
+
+
+.inBox {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-color: pink;
+}
+
+.imgBox {
+    width: 700%;
+    display: flex;
+    height: 100%;
+    transition: all 0.5s linear;
+}
+
+
+.img {
+         width: calc(100% / 7);
+            height: 100%;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+}
+
+
+.img1 { background-image: url(./img/section_main1.png); }
+.img2 { background-image: url(./img/section_main2.png); }
+.img3 { background-image: url(./img/section_main3.png); color: white;}
+.img4 { background-image: url(./img/section_main4.png); color: white;}
+.img5 { background-image: url(./img/section_main5.png); color: white;}
+
+
+.sec1Text {
+    display: flex;
+    margin-top: 150px;
+    margin-left: 100px;
+    }
+
+.mini1{
+ width: 50PX;
+  height: 30PX;
+  font-size: 15px;
+  background-color: rgb(45, 116, 45);
+  padding: 5px 15px;
+  border-radius: 5px;
+  text-align: center;
+  color: white;
+}
+.mini2{
+ width: 130PX;
+  height: 30PX;
+  font-size: 15px;
+  background-color: rgb(45, 116, 45);
+  padding: 5px 15px;
+  border-radius: 5px;
+  text-align: center;
+  color: white;
+}
+.mini3{
+ width: 120PX;
+  height: 30PX;
+  font-size: 15px;
+  background-color: rgb(45, 116, 45);
+  padding: 5px 15px;
+  border-radius: 5px;
+  text-align: center;
+  color: white;
+}
+
+.mini4{
+ width: 170PX;
+  height: 30PX;
+  font-size: 15px;
+  background-color: rgb(45, 116, 45);
+  padding: 5px 15px;
+  border-radius: 5px;
+  text-align: center;
+  color: white;
+}
+
+.mini5{
+ width: 100PX;
+  height: 30PX;
+  font-size: 15px;
+  background-color: rgb(45, 116, 45);
+  padding: 5px 15px;
+  border-radius: 5px;
+  text-align: center;
+  color: white;
+}
+
+
+.textBox {
+  width: 800px;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+.miniBox{
+ width: 100PX;
+   height: 100px;
+}
+
+    .p{
+    font-size:50px;
+    }
+    .pp{
+        color: white;
+        font-size:50px;
+    }
+
+.btn1 {
+  width: 160px;
+  height: 50px;
+  background-color: rgb(16, 163, 114);
+  border-radius: 40px;
+  color: white;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+}
+
+.outBtn {
+width: 200PX;height: 80PX;
+background-color: white;
+  position: absolute;
+  bottom: 0;
+  right: 100px;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+}
+
+.inBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+/* 섹션 2 */
+.sec2{
+    width: 100%;
+    height: 800px;
+    background-color: rgb(230, 230, 230);
+    position: relative;
+    top: 0%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.textBox2 h1,
+.textBox2 p,
+.textBox2 strong {
+  opacity: 0;
+  transform: translateY(30px); /* 밑에 숨어있음 */
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* 보여질 때 */
+.textBox2.show h1,
+.textBox2.show p,
+.textBox2.show strong {
+  opacity: 1;
+  transform: translateY(0);
+  text-align: center;
+}
+
+/* 순서대로 올라오도록 딜레이 */
+.textBox2.show h1 { transition-delay: 0.1s; }
+.textBox2.show p:nth-of-type(1) { transition-delay: 0.3s; }
+.textBox2.show p:nth-of-type(2) { transition-delay: 0.5s; }
+.textBox2.show strong { transition-delay: 0.7s; }
+
+
+.textBox2 h1{
+    font-size: 50px;
+}
+.iconBox{
+    width: 100%;
+    height: 50%;
+    /* background-color: bisque; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 90px;
+
+}.icon{
+    width: 200px;
+    height: 200px;
+    /* background-color: azure; */
+    border-right: 1px solid darkgreen;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* 섹션 3 */
+.sec3{
+    width: 100%;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.leftBox{
+    width: 50%;
+    height: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border-right: 1px dotted #333;
+}
+.leftText{
+    width: 30%;
+    height: 100%;
+    position: relative;
+    top: -20%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+}
+.leftText h1{
+    font-size: 50px;
+    color: #004f4a;
+}
+.leftText h2{
+    color: #aaaa;
+    font-size: 24px;
+}
+
+.btn2{
+    width: 200px;
+    height: 30px;
+    font-size: 13px;
+    display: flex;
+    gap: 10px;
+    position: absolute;
+    top: 90%;
+}
+.btn2 button{
+    width: 30px;
+    height: 30px;
+    background-color: rgb(81, 180, 81);
+    border-radius: 50%;
+    border: none;
+    color: white;
+    font-weight: bold;
+
+}
+.leftimg{
+    width: 50%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.rightBox{
+    width: 50%;
+    height: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    
+}
+.rightimg{
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    
+}
+.rightText{
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+.rightText h2{
+    color: #aaaa;
+    font-size: 24px;
+}
+.rightText h1{
+    font-size: 50px;
+    color: #004f4a;
+}
+.btn3{
+    width: 200px;
+    height: 30px;
+    font-size: 13px;
+    display: flex;
+    gap: 10px;
+    position: absolute;
+    top: 80%;
+}
+.btn3 button{
+    width: 30px;
+    height: 30px;
+    background-color: #004f4a;
+    border-radius: 50%;
+    border: none;
+    color: white;
+    font-weight: bold;
+}
+/* 섹션 4 */
+.sec4{
+    width: 100%;
+    height: 800px;
+    background-color:#004f4a ;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10%;
+}
+.side1{
+    width: 30%;
+    height: 100%;
+    display: flex;
+    justify-content:center;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 30px;
+}
+.side1 h2{
+    color: #dadada;
+    font-size: 40px;
+}
+.side1 h1{
+    color: #FFFF;
+    font-size: 50px;
+}
+.btn4{
+    width: 200px;
+    height: 50px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    position: relative;
+    top: 10%;
+    left: -45px;
+}
+.btn4 button{
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    color: #333;
+    border: none;
+    font-weight: bold;
+}
+.side2{
+    width: 40%;
+    height: 100%;
+    display: flex;
+    justify-content:center;
+    align-items: flex-start;
+    flex-direction: column;
+    
+}
+.side2 div{
+    width: 100%;
+    height: 150px;
+    border-bottom: 1px solid #333;
+    border-top: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.side2 h1{
+    color: #FFFF;
+}
+.side2 h4{
+    color: #AAAAAA;
+}
+/* 섹션 5 */
+.sec5{
+    width: 100%;
+    height: 90%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.textBox5{
+    width: 90%;height: 30%;
+    /* background-color: antiquewhite; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+.textBox5 h2{
+    color: #666666;
+    font-size: 32px;
+}
+.textBox5 h1{
+    font-size: 50px;
+}
+.imgBox5{
+    width: 90%;height: 70%;
+    /* background-color: #004f4a; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+.png5{
+    width: 430px;
+    height: 576.6px;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 50%;
+}
+.png5 p{
+    font-size: 20px;
+    color: #ffff;
+    transform: rotate(-90deg);
+}
+.png5 h1{
+        font-size: 42px;
+    color: #ffff;
+}
+.png1{background-image: url(./img/section04_img01.png); transition: all 0.3s linear;}
+.png1:hover{background-image: url(./img/section04_img01_over.png); transform: translateY(-20px);}
+
+.png2{background-image: url(./img/section04_img02.png); transition: all 0.3s linear;}
+.png2:hover{background-image: url(./img/section04_img02_over.png); transform: translateY(-20px);}
+
+.png3{background-image: url(./img/section04_img03.png); transition: all 0.3s linear;}
+.png3:hover{background-image: url(./img/section04_img03_over.png); transform: translateY(-20px);}
+
+.png4{background-image: url(./img/section04_img04.png); transition: all 0.3s linear;}
+.png4:hover{background-image: url(./img/section04_img04_over.png); transform: translateY(-20px);}
+
+/* footer */
+footer{
+    width: 100%;height: 200px;
+    background-color: #111;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+}
+.footBox1{
+    width: 90%;
+    height: 40%;
+    border-bottom: 1px solid  #555555;
+    color: white;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 20px;
+}
+.footBox1 div{
+    width: 150px;height: 30px;
+    border-bottom:1px solid white ;
+    border-top:1px solid #AAAAAA ;
+    display: flex;
+    gap: 30%;
+    
+}
+
+
+.footBox2{
+    width: 90%;
+    height: 60%;
+    color: #AAAAAA;
+    font-size: 15px;
+    display: flex;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  will-change: opacity, transform;
+}
+
+/* 화면 들어왔을 때 */
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}

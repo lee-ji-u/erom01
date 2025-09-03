@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{margin: 0; padding: 0;}
+        body{width: 100vw; 
+            overflow-x: hidden;
+        }
+        nav{
+            width: 100%;
+            height: 50px;
+            background-color: rgba(0,0,0,0.2);
+            position: fixed;
+            left: 0; top: 0;
+        }
+        .cursor{
+            width: 30px;
+            height: 30px;
+            background-color: black;
+            position: fixed;
+            left: 0;top: 0;
+            border-radius: 50%;
+            transform: translate(-50%,-50%);
+            pointer-events: none;
+            /* 엉뚱한곳 클릭 되는ㄱㅓ 방지 */
+            display: none;
+            transition: all 0.3s linear;
+        }
+        .cursor.ons{
+            display: block;
+        }
+        section{
+            width: 100%;
+            height: 100vh;
+            color: gold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 100px;
+            text-shadow: 3px 3px 1px black;
+            opacity: 0;
+        }
+        section.on{
+            opacity: 1;
+        }
+        #sec2 .inBox{
+            width: 90%;
+            height: 400px;
+            background-color: gold;
+        }
+
+        #sec1{background-color: pink;}
+        #sec2{background-color: skyblue;}
+        #sec3{background-color: green;}
+    </style>
+</head>
+<body>
+    <nav>여기는 네비</nav>
+    <div class="cursor"></div>
+    <section id="sec1">여기는 섹션 1</section>
+    <section id="sec2">섹션 3
+        <div class="inBox"></div>
+    </section>
+    <section id="sec3">여기는 섹션 3</section>
+
+
+    <script>
+        let sec1 = document.getElementById("sec1")
+        let sec2 = document.getElementById("sec2")
+        let sec3 = document.getElementById("sec3")
+        let cursor = document.querySelector(".cursor")
+        let inBox = document.querySelector(".inBox")
+
+        function st(){
+            let sy = window.scrollY
+            let s1 = sec1.offsetTop
+            let s2 = sec2.offsetTop
+            let s3 = sec3.offsetTop
+            let ib = inBox.offsetTop
+            // 섹션 1구역
+            if(sy >=s1 && sy <= s1 + sec1.offsetHeight){
+                sec1.classList.add("on")
+            }else{
+                sec1.classList.remove("on")
+            }
+            // 섹션 2구역
+            if(sy >=s2 && sy <= s2 + sec2.offsetHeight){
+                sec2.classList.add("on")
+            }else{
+                sec2.classList.remove("on")
+            }
+
+            // // 노란 박스 구역
+            // console.log(sy,ib)
+            // if(sy >=ib ){
+            //     cursor.classList.add("ons")
+            // }else{
+            //     cursor.classList.remove("ons")
+            // }
+
+            // 섹션 3구역
+            if(sy >=s3 && sy <= s3 + sec3.offsetHeight){
+                sec3.classList.add("on")
+            }else{
+                sec3.classList.remove("on")
+            }
+        }
+        st()
+        window.addEventListener("scroll",st)
+
+        window.addEventListener("mousemove",(e)=>{
+            cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`
+            cursor.classList.toggle("ons", inBox.matches(':hover'))
+        })
+    </script>
+</body>
+</html>
